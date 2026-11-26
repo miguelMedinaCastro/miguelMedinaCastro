@@ -15,11 +15,11 @@ username: miguelMedinaCastro
 # Profile information displayed in the galaxy header
 profile:
   name: "Miguel Medina"
-  tagline: "Backend/Hardware-near Developer"
-  company: "FURG"
+  tagline: "Backend developer"
+  company: "VeetHub"
   location: "Pelotas, RS"
   bio: |
-    I am a Backend Developer with a strong interest in low-level programming and hardware-near development, consistently integrating both areas to evolve technically and deepen my knowledge.
+    I am a Computer Science enthusiast, driven by curiosity and fascinated by what happens beneath the surface of every system. From the first line of code to the last bit, I enjoy exploring, building, breaking and understanding how things really work, always chasing the next thing to learn and work.
 
 # Social links displayed at the bottom of the profile
 social:
@@ -30,24 +30,32 @@ social:
 # Each arm spirals out from the center with its own color and tech items
 # Available colors: "synapse_cyan", "dendrite_violet", "axon_amber"
 galaxy_arms:
-  - name: "Hardware"
+  - name: "Environment/Tools"
     color: "dendrite_violet"
     items:
-      - "VHDL"
-      - "Operating Systems"
-      - "Kernel"
+      - "Ubuntu 24"
+      - "SwayFX"
+      - "Kitty"
+      - "Fish"
+      - "Tmux"
   - name: "Backend"
     color: "synapse_cyan"
     items:
-      - "RESTful Services"
+      - "TypeScript"
       - "Node.js"
-      - "Express"
-  - name: "DevOps"
+      - "NestJS"
+      - "Prisma"
+      - "PostgreSQL"
+      - "RESTful Services"
+      - "Docker"
+  - name: "Low/Mid Level"
     color: "axon_amber"
     items:
-      - "GCP"
-      - "Docker"
-      - "Shell scripting"
+      - "VHDL"
+      - "C"
+      - "Kernel"
+      - "Microkernel"
+      - "Bash Script"
 
 # Featured projects shown as constellation stars
 # Each project needs:
@@ -56,11 +64,11 @@ galaxy_arms:
 #   description: "..."        — Short description shown on the card
 projects:
   - repo: "https://github.com/miguelMedinaCastro/medinaOS"
-    arm: 0
+    arm: 2
     description: "A lifelong personal project: my own Operating System."
-  - repo: "https://github.com/miguelMedinaCastro/VHDL-Practice"
-    arm: 0
-    description: "Designing a future CPU architecture described in VHDL."
+  - repo: "https://github.com/miguelMedinaCastro/cpu-core"
+    arm: 2
+    description: "Simulation and prototyping of a 16-bit CPU in VHDL."
 
 # Theme color overrides (optional — defaults to deep space palette)
 # All values must be valid hex color codes (#RRGGBB)

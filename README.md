@@ -1,5 +1,5 @@
 <h1 align="center">Hi, i'm Miguel!</h1>
-I am a Backend Developer with a strong interest in low-level programming and hardware-near development, consistently integrating both areas to evolve technically and deepen my knowledge.
+I am a Computer Science enthusiast, driven by curiosity and fascinated by what happens beneath the surface of every system. From the first line of code to the last bit, I enjoy exploring, building, breaking and understanding how things really work, always chasing the next thing to learn.
 
 ## Preview 
 
