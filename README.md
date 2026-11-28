@@ -1,9 +1,7 @@
 <h1 align="center">Hi, I'm Miguel!</h1>
 I am a Computer Science enthusiast, driven by curiosity and fascinated by what happens beneath the surface of every system. From the first line of code to the last bit, I enjoy exploring, building, breaking and understanding how things really work, always chasing the next thing to learn and work.
 
-<div align="center">
-  <img src="./assets/generated/galaxy-header.svg" width="850" alt="Galaxy Header"/>
-</div>
+
 
 <br/>
 
