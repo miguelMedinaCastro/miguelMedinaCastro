@@ -294,6 +294,25 @@ def _build_orbital_rings(cx, cy, theme):
     )
 
 
+def _build_avatar_core(cx, cy, theme, avatar):
+    """Build the core with the profile picture clipped to a circle."""
+    r = 19
+    return (
+        f'    <!-- Outer haze -->\n'
+        f'    <circle cx="{cx}" cy="{cy}" r="40" fill="url(#core-haze-gradient)" opacity="0.5"/>\n'
+        f'    <!-- Outer ring -->\n'
+        f'    <circle cx="{cx}" cy="{cy}" r="{r + 5}" fill="none" '
+        f'stroke="{theme["synapse_cyan"]}" stroke-width="1.2" opacity="0.55" '
+        f'stroke-dasharray="5 3" class="core-ring"/>\n'
+        f'    <!-- Avatar -->\n'
+        f'    <clipPath id="avatar-clip"><circle cx="{cx}" cy="{cy}" r="{r}"/></clipPath>\n'
+        f'    <image href="{esc(avatar)}" x="{cx - r}" y="{cy - r}" width="{2 * r}" height="{2 * r}" '
+        f'clip-path="url(#avatar-clip)" preserveAspectRatio="xMidYMid slice"/>\n'
+        f'    <circle cx="{cx}" cy="{cy}" r="{r}" fill="none" '
+        f'stroke="{theme["dendrite_violet"]}" stroke-width="1.5"/>'
+    )
+
+
 def _build_galaxy_core(cx, cy, theme, initial):
     """Build the core layers (haze, glow, rings, solid core, initial)."""
     return (
@@ -325,6 +344,7 @@ def render(
     theme: dict,
     galaxy_arms: list,
     projects: list,
+    avatar: str = None,
 ) -> str:
     """Render the galaxy header SVG.
 
@@ -333,6 +353,7 @@ def render(
         theme: color palette dict
         galaxy_arms: list of arm configs
         projects: list of project dicts
+        avatar: image data URI for the core; the initial is shown without it
     """
     username = config.get("username", "user")
     profile = config.get("profile", {})
@@ -380,7 +401,10 @@ def render(
     arm_dots_str = _build_tech_labels(galaxy_arms, arm_colors, all_arm_points, CENTER_X, CENTER_Y)
     project_stars_str = _build_project_stars(projects, galaxy_arms, arm_colors, all_arm_points)
     orbital_rings = _build_orbital_rings(CENTER_X, CENTER_Y, theme)
-    core = _build_galaxy_core(CENTER_X, CENTER_Y, theme, initial)
+    if avatar:
+        core = _build_avatar_core(CENTER_X, CENTER_Y, theme, avatar)
+    else:
+        core = _build_galaxy_core(CENTER_X, CENTER_Y, theme, initial)
 
     # ── Assemble SVG ──
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}">

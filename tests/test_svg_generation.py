@@ -1,9 +1,12 @@
 """Tests for SVG generation (SVGBuilder + templates)."""
 
+from xml.etree import ElementTree
+
 import pytest
 
 from generator.config import validate_config
 from generator.svg_builder import SVGBuilder
+from generator.templates import work_stack
 
 
 class TestSVGBuilder:
@@ -78,3 +81,22 @@ class TestEdgeCases:
         svg = builder.render_stats_card()
         assert svg.strip().startswith("<svg")
         assert svg.strip().endswith("</svg>")
+
+    @pytest.mark.parametrize("method", ["render_setup_orbit", "render_work_stack", "render_deep_space"])
+    def test_arm_cards_are_valid_xml_and_list_items(self, svg_builder, method):
+        svg = getattr(svg_builder, method)()
+        ElementTree.fromstring(svg)
+        index = ["render_setup_orbit", "render_work_stack", "render_deep_space"].index(method)
+        for item in svg_builder.galaxy_arms[index]["items"]:
+            assert item in svg
+
+    def test_work_stack_groups_keep_ungrouped_items(self):
+        arm = {"name": "Backend", "items": ["A", "B"], "groups": {"G": ["A", "Missing"]}}
+        assert work_stack.group_items(arm) == [("G", ["A"]), ("Other", ["B"])]
+
+    def test_galaxy_header_embeds_avatar(self, sample_config, sample_stats):
+        uri = "data:image/png;base64,AAAA"
+        builder = SVGBuilder(validate_config(sample_config), sample_stats, {}, uri)
+        svg = builder.render_galaxy_header()
+        ElementTree.fromstring(svg)
+        assert f'href="{uri}"' in svg

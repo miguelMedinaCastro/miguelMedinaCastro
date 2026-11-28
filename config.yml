@@ -33,28 +33,51 @@ galaxy_arms:
   - name: "Environment/Tools"
     color: "dendrite_violet"
     items:
-      - "Ubuntu 24"
-      - "SwayFX"
+      - "Tmux"
       - "Kitty"
       - "Fish"
-      - "Tmux"
+      - "SwayFX"
+      - "Ubuntu Server"
+      - "Emacs"
+      - "Zen Browser"
+      - "Postman"
   - name: "Backend"
     color: "synapse_cyan"
     items:
       - "TypeScript"
       - "Node.js"
       - "NestJS"
+      - "Next.js"
       - "Prisma"
       - "PostgreSQL"
-      - "RESTful Services"
+      - "RESTful APIs"
+      - "Jest"
       - "Docker"
+    # Optional: categories shown on the work stack card
+    groups:
+      "Language & API":
+        - "TypeScript"
+        - "Node.js"
+        - "RESTful APIs"
+      "Framework & ORM":
+        - "NestJS"
+        - "Next.js"
+        - "Prisma"
+      "Data, Test & Infra":
+        - "PostgreSQL"
+        - "Jest"
+        - "Docker"
   - name: "Low/Mid Level"
     color: "axon_amber"
     items:
-      - "VHDL"
       - "C"
-      - "Kernel"
       - "Microkernel"
+      - "seL4"
+      - "OpenMP"
+      - "QEMU"
+      - "Makefile"
+      - "VHDL"
+      - "GHDL"
       - "Bash Script"
 
 # Featured projects shown as constellation stars

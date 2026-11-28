@@ -1,5 +1,6 @@
 """GitHub API client for fetching user stats and language data."""
 
+import base64
 import logging
 import os
 import time
@@ -52,6 +53,22 @@ class GitHubAPI:
             resp = requests.request(method, url, **kwargs)
 
         return resp
+
+    def fetch_avatar(self, size: int = 96) -> str:
+        """Fetch the profile picture as a data URI.
+
+        It must be embedded: an SVG shown through <img> cannot load external files.
+        """
+        # Public URL, so the API token is deliberately not sent
+        resp = requests.get(
+            f"https://github.com/{self.username}.png", params={"size": size}, timeout=15
+        )
+        resp.raise_for_status()
+        content_type = resp.headers.get("Content-Type", "").split(";")[0]
+        if not content_type.startswith("image/"):
+            raise ValueError(f"Unexpected avatar content type: {content_type!r}")
+        encoded = base64.b64encode(resp.content).decode("ascii")
+        return f"data:{content_type};base64,{encoded}"
 
     def fetch_stats(self) -> dict:
         """Fetch user statistics. Uses GraphQL if token available, REST otherwise."""

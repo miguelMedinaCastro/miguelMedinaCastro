@@ -67,6 +67,7 @@ def generate(args):
         logger.info("Demo mode: using hardcoded stats and languages.")
         stats = DEMO_STATS
         languages = DEMO_LANGUAGES
+        avatar = None
     else:
         # Fetch GitHub data
         api = GitHubAPI(username)
@@ -85,11 +86,18 @@ def generate(args):
             logger.warning("Could not fetch languages (%s). Using defaults.", e)
             languages = {}
 
+        logger.info("Fetching avatar...")
+        try:
+            avatar = api.fetch_avatar()
+        except (requests.exceptions.RequestException, ValueError) as e:
+            logger.warning("Could not fetch avatar (%s). Using the initial.", e)
+            avatar = None
+
     logger.info("Stats: %s", stats)
     logger.info("Languages: %d found", len(languages))
 
     # Build SVGs
-    builder = SVGBuilder(config, stats, languages)
+    builder = SVGBuilder(config, stats, languages, avatar)
     output_dir = os.path.join(os.path.dirname(__file__), "..", "assets", "generated")
     os.makedirs(output_dir, exist_ok=True)
 
@@ -98,6 +106,9 @@ def generate(args):
         "stats-card.svg": builder.render_stats_card(),
         "tech-stack.svg": builder.render_tech_stack(),
         "projects-constellation.svg": builder.render_projects_constellation(),
+        "setup-orbit.svg": builder.render_setup_orbit(),
+        "work-stack.svg": builder.render_work_stack(),
+        "deep-space.svg": builder.render_deep_space(),
     }
 
     for filename, content in svgs.items():
@@ -106,7 +117,7 @@ def generate(args):
             f.write(content)
         logger.info("Wrote %s", path)
 
-    logger.info("Done! 4 SVGs generated.")
+    logger.info("Done! %d SVGs generated.", len(svgs))
 
 
 def main():

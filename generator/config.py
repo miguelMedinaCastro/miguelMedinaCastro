@@ -47,6 +47,9 @@ def validate_config(config: dict) -> dict:
             raise ConfigError(f"galaxy_arms[{i}].color is required.")
         if not isinstance(arm.get("items", []), list):
             raise ConfigError(f"galaxy_arms[{i}].items must be a list.")
+        groups = arm.get("groups", {})
+        if not isinstance(groups, dict) or not all(isinstance(g, list) for g in groups.values()):
+            raise ConfigError(f"galaxy_arms[{i}].groups must be a mapping of lists.")
 
     # projects — optional, validate entries if present
     projects = config.get("projects", [])
